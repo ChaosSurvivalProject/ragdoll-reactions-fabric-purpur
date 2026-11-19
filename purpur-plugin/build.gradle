@@ -1,0 +1,60 @@
+// 所属模块：purpur-plugin / 职责：Purpur/Paper 插件构建 / 依赖：common + Paper API / 线程约束：Bukkit 主线程权威判定
+plugins {
+    id 'java-library'
+}
+
+archivesBaseName = "ragdoll-purpur-plugin-${minecraft_version}"
+
+repositories {
+    maven { url = 'https://repo.papermc.io/repository/maven-public/' }
+}
+
+dependencies {
+    // Paper API 提供 Bukkit/Paper/Scheduler/PluginMessage；Purpur 为 drop-in 替代，不依赖 Purpur 私有 API
+    compileOnly "io.papermc.paper:paper-api:${plugin_api_version}-R0.1-SNAPSHOT"
+    // TODO(需核实)：paper-api 精确版本号后缀（-R0.1-SNAPSHOT）需按 Paper 1.21.11 发布坐标确认
+
+    implementation project(':common')
+    // common 打入插件 jar（ shade 简化：直接把 common 的 class 复制进产物，避免运行时依赖）
+}
+
+processResources {
+    inputs.property 'version', project.version
+    inputs.property 'plugin_api_version', plugin_api_version
+    filesMatching(['paper-plugin.yml', 'plugin.yml']) {
+        expand version: project.version,
+               plugin_api_version: plugin_api_version,
+               mod_version: mod_version
+    }
+}
+
+// 把 common 的类与资源并入插件 jar，保证 purpur jar 可独立部署
+jar {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    dependsOn ':common:classes'
+    from(project(':common').sourceSets.main.output)
+    from('../LICENSES/APACHE-2.0.txt') { into 'META-INF/licenses' }
+    from('../LICENSES/NOTICE.txt') { into 'META-INF/licenses' }
+    manifest {
+        attributes 'Implementation-Title': 'ragdoll-purpur-plugin',
+                   'Implementation-Version': project.version,
+                   'Api-Version': plugin_api_version
+    }
+}
+
+// 红线：Purpur jar 不得包含 Fabric / Minecraft 客户端类
+tasks.register('checkNoFabric') {
+    group = 'verification'
+    doLast {
+        def jarFile = tasks.jar.archiveFile.get().asFile
+        if (!jarFile.exists()) return
+        def zf = new java.util.zip.ZipFile(jarFile)
+        def bad = zf.entries().toList().findAll {
+            it.name.startsWith('net/fabricmc/') || it.name.startsWith('net/minecraft/') || it.name.startsWith('com/chaos/ragdoll/fabric/')
+        }
+        zf.close()
+        if (bad) throw new GradleException("Purpur jar 含 Fabric/MC 类: ${bad*.name.take(5)}")
+        println '[purpur-plugin] 红线通过：无 Fabric/MC 类'
+    }
+}
+tasks.build.finalizedBy checkNoFabric

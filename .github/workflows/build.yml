@@ -1,0 +1,43 @@
+# 所属模块：CI / 职责：构建 + common 单测 + 红线校验 + SHA-256 / 依赖：GitHub Actions
+name: 构建与校验
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 设置 Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: 赋予 gradlew 执行权限
+        run: chmod +x gradlew
+
+      - name: 构建全部模块
+        run: ./gradlew buildAll --stacktrace
+
+      - name: common 序列化单测
+        run: ./gradlew :common:test
+
+      - name: 红线校验（jar 不交叉包含）
+        run: ./gradlew :fabric-client:checkNoBukkit :purpur-plugin:checkNoFabric
+
+      - name: 计算产物 SHA-256
+        run: |
+          find . -name 'ragdoll-*.jar' -path '*/build/libs/*' -exec sh -c 'sha256sum "$1"' _ {} \; | tee SHA256SUMS.txt
+
+      - name: 上传产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: ragdoll-jars
+          path: |
+            **/build/libs/ragdoll-*.jar
+            SHA256SUMS.txt

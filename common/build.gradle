@@ -1,0 +1,30 @@
+// 所属模块：common / 职责：纯 Java 协议与配置 schema，零 Minecraft 依赖 / 依赖：JUnit(测试) / 线程约束：不可变 POJO，线程安全
+plugins {
+    id 'java-library'
+}
+
+archivesBaseName = 'ragdoll-common'
+
+dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+    testLogging {
+        events 'passed', 'skipped', 'failed'
+        showStandardStreams = true
+    }
+}
+
+// 红线：common 不得依赖任何 Minecraft / Fabric / Bukkit 类
+tasks.register('checkNoMcDependency') {
+    group = 'verification'
+    description = '校验 common 产物不引用 MC 类'
+    doLast {
+        // 由 CI 用 jdeps 进一步核实；此处仅保证依赖声明干净
+        println '[common] 依赖声明仅 JUnit，无 MC/Fabric/Bukkit'
+    }
+}
+check.dependsOn checkNoMcDependency

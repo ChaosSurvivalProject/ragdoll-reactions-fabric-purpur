@@ -1,0 +1,58 @@
+# 布娃娃模组配置（移植衍生作品）
+# 结构定义在 common 模块 RagdollConfig；非法值回退默认并输出 WARN，不让插件崩。
+# 版本基准：提示文第 9 节（非源端 A 的 128 m/s / 60 tick）。
+version: 1
+
+# 总开关
+enabled: true
+
+# 世界黑白名单（空 = 全部世界）
+worlds:
+  whitelist: []
+  blacklist: []
+
+# 灵敏度：0.1..10.0，越大越灵敏（阈值越低）
+sensitivity: 1.0
+# 初速度上限（>=0）
+launch-speed-clamp: 3.0
+# 重复触发冷却（毫秒，>=0）
+re-trigger-cooldown-ms: 3000
+# 是否对创造模式玩家生效
+affect-creative: false
+# 触发冲击阈值
+min-impact: 0.5
+# 超时强制起身（毫秒）
+max-ragdoll-duration-ms: 15000
+auto-getup-on-timeout: true
+
+# DamageCause 白名单（普通扣血默认不触发，冲击类为主）
+damage-causes:
+  - BLOCK_EXPLOSION
+  - ENTITY_EXPLOSION
+  - FLY_INTO_WALL
+  - FALLING_BLOCK
+  - CRAMMING
+
+# 等价源端 datapack 物品 tag ragdoll_on_hit：填 namespaced id 白名单
+ragdoll-on-hit-items: []
+
+# 冲击伤害按速度结算（默认关；开启会改变 PvP 平衡）
+apply-impact-damage: false
+impact-damage-multiplier: 1.0
+
+sync:
+  state-hz: 10                 # 姿态快照频率 1..30
+  broadcast-radius: 64         # 可视范围裁剪半径（格）
+  max-payload-bytes: 32767     # 单包最大字节 256..32767
+  use-large-payload-split: true
+
+protocol:
+  version: 1
+  channel: "ragdoll:main"
+  handshake-timeout-ms: 5000
+  degrade-vanilla-clients: true
+
+debug:
+  verbose: false
+  log-triggers: false
+  metrics: true

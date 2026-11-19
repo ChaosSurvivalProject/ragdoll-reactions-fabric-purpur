@@ -1,0 +1,48 @@
+name: ragdoll-purpur
+version: '${version}'
+main: com.chaos.ragdoll.purpur.RagdollPurpurPlugin
+api-version: '${plugin_api_version}'
+authors: [ChaosSurvivalProject]
+description: '布娃娃受击反应 —— Purpur 权威判定端（移植衍生作品）'
+website: https://github.com/ChaosSurvivalProject/ragdoll-reactions-fabric-purpur
+
+commands:
+  ragdoll:
+    description: '布娃娃模组管理与调试命令'
+    aliases: [rag]
+    usage: '/ragdoll <reload|trigger|stop|dummy|config|debug|version>'
+
+permissions:
+  ragdoll.admin.reload:
+    description: '热重载配置并同步'
+    default: op
+  ragdoll.admin.trigger:
+    description: '手动触发布娃娃'
+    default: op
+  ragdoll.admin.stop:
+    description: '强制起身'
+    default: op
+  ragdoll.admin.dummy:
+    description: 'dummy ragdoll 管理'
+    default: op
+  ragdoll.admin.config:
+    description: '查看/临时改配置'
+    default: op
+  ragdoll.admin.debug:
+    description: '打印状态机与协议信息'
+    default: op
+  ragdoll.bypass.cooldown:
+    description: '绕过冷却'
+    default: false
+  ragdoll.bypass.creative:
+    description: '创造模式也触发'
+    default: false
+  ragdoll.exempt:
+    description: '完全不触发布娃娃'
+    default: false
+  ragdoll.receive:
+    description: '接收他人布娃娃表现'
+    default: true
+
+dependencies:
+  bootstrapper: false   # TODO(需核实)：Paper 1.21.11 是否要求 bootstrapper/loader 声明

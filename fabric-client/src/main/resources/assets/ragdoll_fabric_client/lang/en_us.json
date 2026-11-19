@@ -1,0 +1,6 @@
+{
+  "key.ragdoll.tumble": "Tumble (ragdoll intent)",
+  "key.ragdoll.getup": "Get up (ragdoll intent)",
+  "key.ragdoll.grab": "Grab limb (ragdoll intent)",
+  "category.ragdoll": "Ragdoll Reactions"
+}

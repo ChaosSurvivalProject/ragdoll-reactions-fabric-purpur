@@ -1,0 +1,40 @@
+// 所属模块：根构建 / 职责：全项目共享的 Java 21 工具链与通用仓库 / 依赖：settings.gradle / 线程约束：Gradle 配置期
+plugins {
+    id 'java'
+}
+
+allprojects {
+    group = 'com.chaos.ragdoll'
+    version = mod_version
+
+    repositories {
+        mavenCentral()
+        maven { url = 'https://maven.fabricmc.net/' }
+        maven { url = 'https://repo.papermc.io/repository/maven-public/' }
+    }
+}
+
+subprojects {
+    apply plugin: 'java'
+
+    java {
+        toolchain { languageVersion = JavaLanguageVersion.of(java_version as int) }
+        withSourcesJar()
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+        options.release = java_version as int
+    }
+
+    tasks.withType(Test).configureEach {
+        systemProperty 'file.encoding', 'UTF-8'
+    }
+}
+
+// 根任务：一键构建全部产物
+tasks.register('buildAll') {
+    group = 'build'
+    description = '构建 common / fabric-client / purpur-plugin 全部产物'
+    dependsOn ':common:build', ':fabric-client:build', ':purpur-plugin:build'
+}

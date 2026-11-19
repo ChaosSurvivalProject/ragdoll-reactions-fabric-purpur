@@ -1,0 +1,15 @@
+// 所属模块：根构建 / 职责：声明多模块与插件仓库 / 依赖：无 / 线程约束：Gradle 配置期
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        mavenCentral()
+        maven { url = 'https://maven.fabricmc.net/' }
+        maven { url = 'https://repo.papermc.io/repository/maven-public/' }
+    }
+}
+
+rootProject.name = 'ragdoll-reactions-fabric-purpur'
+
+include 'common'
+include 'fabric-client'
+include 'purpur-plugin'

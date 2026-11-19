@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "ragdoll_fabric_client",
+  "version": "${version}",
+  "name": "Ragdoll Reactions - Fabric Companion",
+  "description": "布娃娃受击反应的 Fabric 客户端表现层（移植衍生作品，需 Purpur 服务端插件联动）",
+  "authors": ["ChaosSurvivalProject"],
+  "contact": {
+    "homepage": "https://github.com/ChaosSurvivalProject/ragdoll-reactions-fabric-purpur"
+  },
+  "license": "Apache-2.0",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.chaos.ragdoll.fabric.RagdollFabricClient"]
+  },
+  "mixins": ["ragdoll-fabric.mixins.json"],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "~${minecraft_version}",
+    "java": ">=21"
+  },
+  "breaks": {}
+}

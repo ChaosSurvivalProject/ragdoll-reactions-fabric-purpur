@@ -1,0 +1,27 @@
+# Gradle
+.gradle/
+build/
+*/build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+run/
+run2/
+
+# Minecraft
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 构建产物（SHA-256 记录在文档中，jar 不入库）
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+
+# 敏感配置
+local.properties
+.secrets

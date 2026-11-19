@@ -1,0 +1,63 @@
+// 所属模块：fabric-client / 职责：Fabric 客户端 companion mod 构建 / 依赖：common + Loom + Fabric API / 线程约束：客户端逻辑线程
+plugins {
+    id 'fabric-loom' version '1.14-SNAPSHOT' apply false
+}
+
+// 说明：Loom 版本 1.14 取自提示文第 5 节；若该版本在 plugin portal 不可解析，
+// 需按 1.21.11 Fabric 官方公告调整（TODO(需核实)：Loom 1.14 的实际 plugin id 与版本后缀）
+apply plugin: 'fabric-loom'
+
+archivesBaseName = "ragdoll-fabric-client-${minecraft_version}"
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings loom.officialMojangMappings()   // 1.21.11 强制 Mojang Mappings
+    modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+
+    // common 以纯 Java 源码方式纳入（协议 POJO 零 MC 依赖）
+    implementation project(':common')
+    include project(':common')
+}
+
+processResources {
+    inputs.property 'version', project.version
+    inputs.property 'minecraft_version', minecraft_version
+    inputs.property 'loader_version', loader_version
+    filesMatching('fabric.mod.json') {
+        expand version: project.version,
+               minecraft_version: minecraft_version,
+               loader_version: loader_version,
+               mod_version: mod_version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = java_version as int
+}
+
+jar {
+    from('../LICENSES/APACHE-2.0.txt') { into 'META-INF/licenses' }
+    from('../LICENSES/POLYFORM-SHIELD-1.0.0.txt') { into 'META-INF/licenses' }
+    from('../LICENSES/NOTICE.txt') { into 'META-INF/licenses' }
+    manifest {
+        attributes 'Implementation-Title': 'ragdoll-fabric-client',
+                   'Implementation-Version': project.version,
+                   'Minecraft-Version': minecraft_version
+    }
+}
+
+// 红线：Fabric jar 不得包含 Bukkit 类
+tasks.register('checkNoBukkit') {
+    group = 'verification'
+    doLast {
+        def jarFile = tasks.jar.archiveFile.get().asFile
+        if (!jarFile.exists()) return
+        def zf = new java.util.zip.ZipFile(jarFile)
+        def bad = zf.entries().toList().findAll { it.name.startsWith('org/bukkit/') || it.name.startsWith('io/papermc/') }
+        zf.close()
+        if (bad) throw new GradleException("Fabric jar 含 Bukkit 类: ${bad*.name.take(5)}")
+        println '[fabric-client] 红线通过：无 Bukkit 类'
+    }
+}
+tasks.build.finalizedBy checkNoBukkit

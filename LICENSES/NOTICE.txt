@@ -1,0 +1,31 @@
+Sable Ragdolls / Ragdoll Reactions —— 移植衍生作品版权声明
+================================================================
+
+本作品是如下三个上游项目的移植 / 衍生作品，原作者与原许可证按其要求分别保留：
+不合并、不篡改、不改变许可类型。
+
+1) ragdoll-reactions（触发层）
+   作者：Leonardoinc22 (Leo-T22)
+   上游：https://github.com/Leo-T22/ragdoll-reactions
+   许可证：Apache License, Version 2.0（见 APACHE-2.0.txt）
+
+2) sable-player-ragdoll（身体 / 公开 API 层）
+   作者：Leonardoinc22 (Leo-T22)
+   上游：https://github.com/Leo-T22/sable-player-ragdoll
+   许可证：Apache License, Version 2.0（见 APACHE-2.0.txt）
+   NOTICE 原文：
+     Sable Ragdolls
+     Copyright 2026 Leonardoinc22
+     This product includes software developed by Leonardoinc22 and contributors.
+
+3) sable（物理引擎层，仅作设计参考，未引入其代码）
+   作者：RyanHCode；致谢：Ocelot, Eriksonn, Cyvack, Bee, Kyan, Cake, Rhyguy1
+   上游：https://github.com/ryanhcode/sable
+   许可证：PolyForm Shield License 1.0.0（见 POLYFORM-SHIELD-1.0.0.txt）
+   说明：本移植采用自研 Verlet 后端，未复制 Sable 的 Rapier / sub-level 代码；
+        保留其许可证文本仅为说明上游来源与"不可移植清单"的依据。
+
+Minecraft 及所有引用的项目均为各自所有者所有。本作品非官方，未获上述所有者背书。
+
+移植作品新增部分（common / fabric-client / purpur-plugin 的桥接、协议、状态机、
+Verlet 后端、配置、命令、文档）采用 Apache License, Version 2.0。
