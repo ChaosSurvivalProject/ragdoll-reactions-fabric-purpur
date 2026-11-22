@@ -1,6 +1,19 @@
 # Ragdoll Reactions —— Fabric 1.21.11 + Purpur 移植版
 
+<p align="center">
+  <img src="assets/images/banner.png" alt="Ragdoll Reactions 宣传图" width="900">
+</p>
+
 > **本作品为移植 / 衍生作品**：把「受击后身体产生布娃娃物理反应」的 NeoForge 1.21.1 模组，移植为 **Fabric 1.21.11 客户端 companion mod** 并与 **Purpur 1.21.11 服务端插件**联动。原作者与原许可证见 [LICENSES/ATTRIBUTION.md](LICENSES/ATTRIBUTION.md)。
+
+## 效果预览
+
+<p align="center">
+  <img src="assets/images/demo-crash.png" alt="撞墙布娃娃反应演示" width="420">
+  <img src="assets/images/demo-explosion.png" alt="爆炸布娃娃反应演示" width="420">
+</p>
+
+> ⚠️ **图片性质说明**：以上图片为 **AI 生成的概念示意图**，用于展示目标效果与项目主题，**并非真实游戏内截图**。本仓库当前处于 M0–M1 阶段，尚无可运行的客户端/服务端构建产物，因此无法提供实机截图。待项目可运行后，请将本目录图片替换为真实截图，并同步更新本节文字。图片替换说明见 [assets/images/README.md](assets/images/README.md)。
 
 ## 一句话架构
 
