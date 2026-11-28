@@ -139,3 +139,18 @@ CI（`.github/workflows/build.yml`）会自动构建、跑单测、校验"jar �
 详见 [LICENSES/](LICENSES/) 目录。
 
 > 状态：**M1 骨架** —— 协议/配置/状态机/触发判定/Verlet 后端已实现并通过逻辑验证；真实 MC 渲染与 1.21.11 mixin 注入点标注 `TODO(需核实)`，需在带 Fabric API 的开发环境中对照 1.21.11 Javadoc 完成后做集成测试（见 docs/测试报告.md）。
+
+---
+
+## 🌌 星穹旅驿全家桶 / Chaos Survival Project
+
+> 本插件/模组由 **星穹旅驿（Chaos Survival Project）** 出品。探索我们的全部开源项目：
+
+- 🌐 **官方网站**：https://chaossurvivalproject.github.io/
+- ⭐ **GitHub 组织 / 源码与反馈**：https://github.com/ChaosSurvivalProject
+- 📦 **Modrinth 下载（24 项目）**：https://modrinth.com/organization/chaossurvivalproject
+- 📖 **MC百科词条**：https://www.mcmod.cn/
+
+遇到问题或有功能建议？请到本仓库的 [Issues](https://github.com/ChaosSurvivalProject/ragdoll-reactions-fabric-purpur/issues) 反馈 —— 星穹旅驿团队倾力维护。
+
+*星穹旅驿出品 · 开源免费 · 欢迎 Star ⭐*
